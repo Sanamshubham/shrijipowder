@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Ji Ventures — Official WhatsApp Ordering Store</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f6ee;
+      color: #1c2819;
+    }
+    /* Custom subtle pattern for natural wellness feel */
+    .wellness-header {
+      background: linear-gradient(135deg, #14532d 0%, #166534 60%, #15803d 100%);
+    }
+    /* Smooth scrollbar for modals */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="pb-28 antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Top Brand Header -->
+  <header class="wellness-header text-white shadow-lg rounded-b-3xl">
+    <div class="max-w-2xl mx-auto px-4 pt-5 pb-6">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- SJ Brand Emblem -->
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 border-2 border-amber-400 flex flex-col items-center justify-center shadow-md shrink-0">
+            <span class="text-emerald-900 font-extrabold text-lg leading-none tracking-tight">SJ</span>
+            <span class="text-[9px] font-bold text-amber-700 uppercase tracking-wider mt-0.5">Pure</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">SHRI JI VENTURES</h1>
+              <span class="inline-flex items-center gap-1 bg-white/15 backdrop-blur-sm text-emerald-100 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-white/20">
+                <span class="w-2 h-2 rounded-full bg-green-400"></span> 100% Veg
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-amber-200 font-semibold tracking-wide mt-0.5">
+              NATURE'S GOODNESS, YOUR WELLNESS
+            </p>
+          </div>
+        </div>
+
+        <!-- Share Store Link Button -->
+        <button
+          onclick="shareStoreLink()"
+          class="bg-white/15 hover:bg-white/25 active:scale-95 transition text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/25 flex items-center gap-1.5 shrink-0"
+          title="Share Store Link on WhatsApp"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>Share Link</span>
+        </button>
+      </div>
+
+      <!-- Trust & Clean Label Badges -->
+      <div class="mt-4 flex flex-wrap gap-1.5 text-[11px] font-medium">
+        <span class="bg-emerald-950/50 border border-emerald-400/30 text-emerald-100 px-2.5 py-1 rounded-full">🌿 100% Natural</span>
+        <span class="bg-emerald-950/50 border border-emerald-400/30 text-emerald-100 px-2.5 py-1 rounded-full">✓ No Added Sugar</span>
+        <span class="bg-emerald-950/50 border border-emerald-400/30 text-emerald-100 px-2.5 py-1 rounded-full">✓ No Preservatives</span>
+        <span class="bg-emerald-950/50 border border-emerald-400/30 text-emerald-100 px-2.5 py-1 rounded-full">✓ No Artificial Colours</span>
+      </div>
+
+      <!-- Owner & FSSAI Strip -->
+      <div class="mt-4 pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-100">
+        <div>
+          <span class="text-amber-200 font-semibold">Owner:</span> Shubham Srivastav •
+          <a href="tel:+918960778911" class="underline decoration-amber-300/70 hover:text-white font-semibold">+91 8960778911</a>
+        </div>
+        <div class="bg-white/10 px-2.5 py-0.5 rounded-lg font-mono text-[11px] text-amber-100">
+          FSSAI: 22726848000179
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-2xl mx-auto px-4 mt-5 space-y-6">
+
+    <!-- Dynamic Free Shipping Progress Banner -->
+    <div id="shipping-banner" class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs transition-all">
+      <div class="flex items-center gap-2.5">
+        <span id="shipping-banner-icon" class="text-xl shrink-0">🚚</span>
+        <div>
+          <p id="shipping-banner-title" class="text-xs sm:text-sm font-extrabold text-amber-950">
+            Buy any 3 packs & get FREE Shipping! (Save ₹50)
+          </p>
+          <p id="shipping-banner-sub" class="text-[11px] text-amber-800 mt-0.5">
+            Flat ₹89/pack • ₹50 shipping on 1–2 packs • Tap any label to zoom
+          </p>
+        </div>
+      </div>
+      <span id="shipping-pill" class="text-[11px] font-extrabold bg-amber-200/80 text-amber-950 px-2.5 py-1 rounded-full shrink-0">
+        3+ FREE
+      </span>
+    </div>
+
+    <!-- Product Catalog Section -->
+    <section aria-label="Product List">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base sm:text-lg font-extrabold text-emerald-950 flex items-center gap-2">
+          <span>Pure Dehydrated Powders (100g)</span>
+        </h2>
+        <span class="text-xs font-bold text-emerald-900 bg-emerald-100 px-2.5 py-1 rounded-full">
+          All @ ₹89
+        </span>
+      </div>
+
+      <div id="product-list" class="space-y-3.5">
+        <!-- Product cards injected dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Live Bill Breakdown Summary Card -->
+    <section id="bill-summary-card" class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-2.5">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+        <h2 class="text-sm sm:text-base font-extrabold text-emerald-950">🧾 Order Summary</h2>
+        <span id="summary-pack-count" class="text-xs font-semibold text-stone-500">0 Packs Selected</span>
+      </div>
+      <div class="space-y-1.5 text-xs sm:text-sm">
+        <div class="flex justify-between text-stone-600">
+          <span>Items Subtotal (<span id="summary-items-label">0 × ₹89</span>)</span>
+          <span id="summary-subtotal" class="font-bold text-stone-900">₹0</span>
+        </div>
+        <div class="flex justify-between items-center text-stone-600">
+          <span class="flex items-center gap-1.5">
+            <span>Shipping Charge</span>
+            <span id="summary-shipping-hint" class="text-[10px] font-semibold bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full">Free on 3+ packs</span>
+          </span>
+          <span id="summary-shipping" class="font-bold text-stone-900">₹0</span>
+        </div>
+        <div class="pt-2 border-t border-dashed border-stone-200 flex justify-between items-center text-base font-extrabold text-emerald-950">
+          <span>Total Payable Amount</span>
+          <span id="summary-grand-total" class="text-lg text-emerald-800">₹0</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer / Retail & Wholesale Details Form -->
+    <section class="bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-emerald-950">📋 Delivery & Order Details</h2>
+        <span class="text-[11px] font-medium text-stone-500">Sent directly on WhatsApp</span>
+      </div>
+
+      <!-- Order Type Toggle (Retail vs Wholesale) -->
+      <div>
+        <label class="block text-xs font-semibold text-stone-700 mb-1.5">Order Type</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            id="btn-retail"
+            onclick="setOrderType('Retail (Home Use)')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 border-emerald-700 bg-emerald-50 text-emerald-900 transition"
+          >
+            🏠 Retail (Home Use)
+          </button>
+          <button
+            type="button"
+            id="btn-wholesale"
+            onclick="setOrderType('Wholesale / Shop / Mall')"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-stone-300 bg-white text-stone-600 hover:bg-stone-50 transition"
+          >
+            🏪 Wholesale / Shop
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="cust-name" class="block text-xs font-semibold text-stone-700 mb-1">Customer / Shop Name *</label>
+          <input
+            type="text"
+            id="cust-name"
+            placeholder="e.g., Rahul Sharma / Maa Kirana"
+            class="w-full px-3.5 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white"
+          />
+        </div>
+        <div>
+          <label for="cust-phone" class="block text-xs font-semibold text-stone-700 mb-1">Mobile Number</label>
+          <input
+            type="tel"
+            id="cust-phone"
+            placeholder="e.g., 9876543210"
+            class="w-full px-3.5 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white"
+          />
+        </div>
+      </div>
+
+      <div>
+        <label for="cust-addr" class="block text-xs font-semibold text-stone-700 mb-1">Delivery Address / City</label>
+        <textarea
+          id="cust-addr"
+          rows="2"
+          placeholder="House/Shop No., Area, City, PIN Code"
+          class="w-full px-3.5 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white"
+        ></textarea>
+      </div>
+    </section>
+
+    <!-- Business Contact & Address Footer Card -->
+    <footer class="bg-emerald-950 text-emerald-100 rounded-2xl p-4 sm:p-5 text-xs space-y-2 shadow-sm">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <span class="font-extrabold text-sm text-white">SHRI JI VENTURES</span>
+        <span class="text-amber-300 font-semibold">Made with Love from Nature 🌿</span>
+      </div>
+      <p class="text-emerald-200/90 leading-relaxed">
+        📍 201, Vishal Cinema Hall, Sidhari, Azamgarh - 276001, Uttar Pradesh, India
+      </p>
+      <div class="flex flex-wrap gap-x-4 gap-y-1 pt-1 text-emerald-200">
+        <span>👤 <strong>Shubham Srivastav</strong></span>
+        <span>📞 +91 8960778911</span>
+        <span>✉️ shrijiiventures@gmail.com</span>
+        <span>🌐 www.shrijiventures.com</span>
+      </div>
+      <div class="pt-2 border-t border-emerald-800/80 text-[11px] text-emerald-300/80 flex justify-between flex-wrap gap-2">
+        <span>FSSAI Lic. No.: 22726848000179</span>
+        <span>Shelf Life: 12 Months from Mfg.</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Sticky Bottom WhatsApp Checkout Bar -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div>
+        <div class="text-[11px] font-semibold text-stone-600 flex items-center gap-1.5 flex-wrap">
+          <span id="total-items">0 Packs</span>
+          <span>•</span>
+          <span id="bottom-shipping-tag" class="font-bold text-stone-500">Shipping: ₹0</span>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+          <span class="text-xl font-extrabold text-emerald-950 leading-tight" id="total-price">₹0</span>
+          <span id="bottom-subtotal-note" class="text-[11px] text-stone-400 font-medium hidden"></span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="sendWhatsAppOrder()"
+        class="bg-[#25D366] hover:bg-[#1ebe5d] active:scale-[0.98] transition text-white font-extrabold text-sm sm:text-base px-5 py-3 rounded-2xl shadow-md flex items-center gap-2 cursor-pointer shrink-0"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Order on WhatsApp</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Product Detail & Full Label Zoom Modal -->
+  <div
+    id="product-modal"
+    class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+    onclick="closeModalOnBackdrop(event)"
+  >
+    <div class="bg-[#fdfcf7] w-full max-w-lg max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-stone-200">
+      <!-- Modal Header -->
+      <div id="modal-header" class="px-5 py-3.5 bg-emerald-900 text-white flex items-center justify-between">
+        <div>
+          <h3 id="modal-title" class="text-lg font-extrabold leading-tight">Product Name</h3>
+          <p id="modal-batch" class="text-[11px] text-emerald-200">Net Wt: 100g • Batch Info</p>
+        </div>
+        <button
+          onclick="closeProductModal()"
+          class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold text-lg"
+          aria-label="Close modal"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <!-- Full Product Label Image Preview -->
+        <div class="bg-white rounded-2xl p-2 border border-stone-200 shadow-xs flex justify-center">
+          <img
+            id="modal-img"
+            src=""
+            alt="Product Label"
+            class="max-h-80 w-auto object-contain rounded-xl"
+          />
+        </div>
+
+        <!-- Price & Quick Add inside Modal -->
+        <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+          <div>
+            <span class="text-xs text-stone-600 block">Special Offer Price (Incl. taxes)</span>
+            <span id="modal-price" class="text-xl font-extrabold text-emerald-900">₹89</span>
+          </div>
+          <div id="modal-qty-controls"></div>
+        </div>
+
+        <!-- Uses -->
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 mb-1.5">🍽️ Best Uses</h4>
+          <div id="modal-uses" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Health Benefits -->
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 mb-1.5">💚 Key Health Benefits</h4>
+          <ul id="modal-benefits" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-stone-700"></ul>
+        </div>
+
+        <!-- Nutrition Facts Table -->
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 mb-1.5">📊 Nutrition Facts (Approx. per 100g)</h4>
+          <div class="border border-stone-200 rounded-xl overflow-hidden bg-white">
+            <table class="w-full text-xs">
+              <tbody id="modal-nutrition" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Message Box (Replaces alert()) -->
+  <div
+    id="toast-box"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden bg-stone-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-2xl shadow-xl border border-stone-700 flex items-center gap-2 max-w-[90vw]"
+  >
+    <span id="toast-icon">ℹ️</span>
+    <span id="toast-msg">Message</span>
+  </div>
+
+  <script>
+    // Owner WhatsApp Number: Shubham Srivastav
+    const WHATSAPP_NUMBER = "918960778911";
+    const SHIPPING_FEE = 50;
+    const FREE_SHIPPING_MIN_PACKS = 3;
+
+    // SVG data-URI fallback generator so product labels always look crisp even offline
+    function buildLabelFallbackSvg(title, accentHex, badgeText) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="360" viewBox="0 0 260 360">
+        <rect width="260" height="360" rx="18" fill="#fdfcf7" stroke="${accentHex}" stroke-width="6"/>
+        <rect x="0" y="0" width="260" height="68" rx="12" fill="#14532d"/>
+        <text x="130" y="32" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#ffffff" text-anchor="middle">SHRI JI VENTURES</text>
+        <text x="130" y="52" font-family="Arial,sans-serif" font-size="9" fill="#fde68a" text-anchor="middle">NATURE'S GOODNESS, YOUR WELLNESS</text>
+        <circle cx="130" cy="145" r="46" fill="${accentHex}" opacity="0.14"/>
+        <text x="130" y="154" font-family="Arial,sans-serif" font-size="36" text-anchor="middle">${badgeText}</text>
+        <text x="130" y="222" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#14532d" text-anchor="middle">${title}</text>
+        <text x="130" y="244" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="${accentHex}" text-anchor="middle">100% PURE &amp; NATURAL • 100g</text>
+        <rect x="45" y="268" width="170" height="38" rx="10" fill="${accentHex}"/>
+        <text x="130" y="293" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">ONLY ₹89/-</text>
+        <text x="130" y="334" font-family="Arial,sans-serif" font-size="9" fill="#475569" text-anchor="middle">FSSAI: 22726848000179 • Azamgarh</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // Exact product catalog with all 5 uploaded labels and uniform ₹89 pricing
+    const products = [
+      {
+        id: 1,
+        name: "Banana Powder",
+        weight: "100g",
+        price: 89,
+        batch: "SJ/BP/001",
+        accentColor: "#b45309",
+        badgeBg: "bg-amber-100 text-amber-900",
+        emoji: "🍌",
+        image: "images/banana-powder.png.png",
+        tagline: "Pure. Natural. Full of Goodness.",
+        uses: ["Smoothies", "Baking", "Beverages", "Cereals"],
+        benefits: [
+          "Provides Natural Energy",
+          "Supports Immunity",
+          "Improves Digestion",
+          "Rich in Vitamins & Minerals"
+        ],
+        nutrition: [
+          ["Energy", "350 kcal"],
+          ["Carbohydrate", "85.0 g"],
+          ["Protein", "2.6 g"],
+          ["Fat", "0.5 g"],
+          ["Dietary Fiber", "6.5 g"],
+          ["Calcium", "12 mg"],
+          ["Iron", "1.2 mg"],
+          ["Potassium", "358 mg"],
+          ["Vitamin B6", "0.3 mg"]
+        ]
+      },
+      {
+        id: 2,
+        name: "Beetroot Powder",
+        weight: "100g",
+        price: 89,
+        batch: "SJ/RB/001",
+        accentColor: "#9d174d",
+        badgeBg: "bg-pink-100 text-pink-900",
+        emoji: "🟣",
+        image: "images/beetroot-powder.png.png",
+        tagline: "Natural Food Colour & Wellness Superfood",
+        uses: ["Drinks & Smoothies", "Baking", "Cooking", "Soups & Sauces"],
+        benefits: [
+          "Natural Food Colour",
+          "Supports Immunity",
+          "Good for Digestion",
+          "Rich in Vitamins & Minerals"
+        ],
+        nutrition: [
+          ["Energy", "340 kcal"],
+          ["Carbohydrate", "75.0 g"],
+          ["Protein", "8.0 g"],
+          ["Fat", "1.0 g"],
+          ["Dietary Fiber", "7.0 g"],
+          ["Calcium", "120 mg"],
+          ["Iron", "3.5 mg"],
+          ["Potassium", "1050 mg"],
+          ["Vitamin C", "6.0 mg"]
+        ]
+      },
+      {
+        id: 3,
+        name: "Ginger Powder",
+        weight: "100g",
+        price: 89,
+        batch: "SJ/GI/001",
+        accentColor: "#a16207",
+        badgeBg: "bg-yellow-100 text-yellow-900",
+        emoji: "🫚",
+        image: "images/ginger-powder.png.png",
+        tagline: "Aromatic, Warming & High-Potency Spice",
+        uses: ["Soups", "Tea & Beverages", "Salad Dressings", "Cooking"],
+        benefits: [
+          "Provides Natural Energy",
+          "Supports Immunity",
+          "Improves Digestion",
+          "Rich in Antioxidants & Phytonutrients"
+        ],
+        nutrition: [
+          ["Energy", "364 kcal"],
+          ["Carbohydrate", "80.2 g"],
+          ["Protein", "7.3 g"],
+          ["Fat", "1.6 g"],
+          ["Dietary Fiber", "14.5 g"],
+          ["Calcium", "168 mg"],
+          ["Iron", "6.7 mg"],
+          ["Potassium", "415 mg"],
+          ["Vitamin C", "5.9 mg"]
+        ]
+      },
+      {
+        id: 4,
+        name: "Garlic Powder",
+        weight: "100g",
+        price: 89,
+        batch: "SJ/GP/001",
+        accentColor: "#92400e",
+        badgeBg: "bg-orange-100 text-orange-900",
+        emoji: "🧄",
+        image: "images/garlic-powder.png.png",
+        tagline: "Perfect for Vegetables & Meats",
+        uses: ["Soups", "Curries", "Salad Dressings", "Snacks", "Meat Marinades"],
+        benefits: [
+          "Provides Natural Energy",
+          "Supports Immunity",
+          "Improves Digestion",
+          "Rich in Antioxidants & Phytonutrients"
+        ],
+        nutrition: [
+          ["Energy", "331 kcal"],
+          ["Carbohydrate", "70.8 g"],
+          ["Protein", "16.8 g"],
+          ["Fat", "0.7 g"],
+          ["Dietary Fiber", "8.5 g"],
+          ["Calcium", "181 mg"],
+          ["Iron", "18.2 mg"],
+          ["Potassium", "1540 mg"],
+          ["Vitamin C", "31.2 mg"]
+        ]
+      },
+      {
+        id: 5,
+        name: "Red Onion Powder",
+        weight: "100g",
+        price: 89,
+        batch: "SJ/RO/001",
+        accentColor: "#86198f",
+        badgeBg: "bg-purple-100 text-purple-900",
+        emoji: "🧅",
+        image: "images/red-onion-powder.png.png",
+        tagline: "Perfect for Vegetables & Meats",
+        uses: ["Soups", "Curries", "Salad Dressings", "Snacks", "Meat Marinades"],
+        benefits: [
+          "Provides Natural Energy",
+          "Supports Immunity",
+          "Improves Digestion",
+          "Rich in Antioxidants & Phytonutrients"
+        ],
+        nutrition: [
+          ["Energy", "320 kcal"],
+          ["Carbohydrate", "72.0 g"],
+          ["Protein", "9.1 g"],
+          ["Fat", "1.2 g"],
+          ["Dietary Fiber", "10.8 g"],
+          ["Calcium", "120 mg"],
+          ["Iron", "4.2 mg"],
+          ["Potassium", "1420 mg"],
+          ["Vitamin C", "14.5 mg"]
+        ]
+      }
+    ];
+
+    // Cart state: { productId: quantity }
+    const cart = {};
+    let selectedOrderType = "Retail (Home Use)";
+    let activeModalProductId = null;
+
+    // Show non-blocking toast notification
+    function showToast(message, icon = "ℹ️") {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-msg").innerText = message;
+      document.getElementById("toast-icon").innerText = icon;
+      box.classList.remove("hidden");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
+    }
+
+    // Attach crisp fallback if relative image path cannot load in standalone preview
+    function applyImageFallback(imgEl, productId) {
+      const p = products.find((item) => item.id === productId);
+      if (!p) return;
+      imgEl.onerror = null;
+      imgEl.src = buildLabelFallbackSvg(p.name.toUpperCase(), p.accentColor, p.emoji);
+    }
+
+    // Render all 5 product cards
+    function renderProducts() {
+      const container = document.getElementById("product-list");
+      container.innerHTML = products.map((p) => {
+        const qty = cart[p.id] || 0;
+        return `
+          <article class="bg-white rounded-2xl p-3.5 border ${qty > 0 ? 'border-emerald-600 ring-2 ring-emerald-600/15' : 'border-stone-200'} shadow-xs transition flex items-center gap-3.5">
+            <!-- Clickable Label Thumbnail -->
+            <button
+              type="button"
+              onclick="openProductModal(${p.id})"
+              class="relative w-20 h-28 sm:w-24 sm:h-32 rounded-xl overflow-hidden border border-stone-200 bg-amber-50/40 shrink-0 group cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              title="Tap to zoom label & view Nutrition Facts"
+            >
+              <img
+                src="${encodeURI(p.image)}"
+                alt="${p.name} Label"
+                onerror="applyImageFallback(this, ${p.id})"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-200"
+              />
+              <span class="absolute bottom-1 left-1 right-1 bg-black/75 text-white text-[9px] font-semibold py-0.5 rounded text-center">
+                🔍 View Label
+              </span>
+            </button>
+
+            <!-- Product Info -->
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.badgeBg}">
+                  Net Wt: ${p.weight}
+                </span>
+                <span class="text-[10px] font-medium text-stone-400">100% Natural</span>
+              </div>
+
+              <h3
+                onclick="openProductModal(${p.id})"
+                class="text-base sm:text-lg font-extrabold text-emerald-950 mt-1 cursor-pointer hover:text-emerald-700 leading-snug"
+              >
+                ${p.name}
+              </h3>
+
+              <p class="text-xs text-stone-500 line-clamp-1 mt-0.5">
+                Uses: ${p.uses.join(", ")}
+              </p>
+
+              <button
+                type="button"
+                onclick="openProductModal(${p.id})"
+                class="text-[11px] font-semibold text-emerald-700 hover:underline mt-1 inline-flex items-center gap-1"
+              >
+                Nutrition Facts & Benefits →
+              </button>
+
+              <!-- Price & Quantity Controls -->
+              <div class="mt-2.5 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs text-stone-400 font-medium">Price</span>
+                  <span class="text-lg font-extrabold text-emerald-900 ml-0.5">₹${p.price}</span>
+                </div>
+
+                ${qty === 0 ? `
+                  <button
+                    type="button"
+                    onclick="updateQty(${p.id}, 1)"
+                    class="bg-emerald-800 hover:bg-emerald-900 active:scale-95 transition text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-xs cursor-pointer"
+                  >
+                    + Add
+                  </button>
+                ` : `
+                  <div class="inline-flex items-center bg-emerald-50 border border-emerald-600 rounded-xl overflow-hidden">
+                    <button
+                      type="button"
+                      onclick="updateQty(${p.id}, -1)"
+                      class="w-9 h-9 flex items-center justify-center text-emerald-900 hover:bg-emerald-200 font-extrabold text-lg cursor-pointer"
+                      aria-label="Decrease quantity"
+                    >−</button>
+                    <span class="w-8 text-center font-extrabold text-sm text-emerald-950">${qty}</span>
+                    <button
+                      type="button"
+                      onclick="updateQty(${p.id}, 1)"
+                      class="w-9 h-9 flex items-center justify-center text-emerald-900 hover:bg-emerald-200 font-extrabold text-lg cursor-pointer"
+                      aria-label="Increase quantity"
+                    >+</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Calculate pricing & shipping (₹50 for 1–2 packs, FREE for 3+ packs)
+    function calculateOrderTotals() {
+      let totalPacks = 0;
+      let subtotal = 0;
+
+      products.forEach((p) => {
+        const q = cart[p.id] || 0;
+        totalPacks += q;
+        subtotal += q * p.price;
+      });
+
+      let shipping = 0;
+      if (totalPacks > 0 && totalPacks < FREE_SHIPPING_MIN_PACKS) {
+        shipping = SHIPPING_FEE;
+      }
+
+      const grandTotal = subtotal + shipping;
+      return { totalPacks, subtotal, shipping, grandTotal };
+    }
+
+    // Update item quantity and refresh UI
+    function updateQty(id, delta) {
+      const prevPacks = calculateOrderTotals().totalPacks;
+      const next = Math.max(0, (cart[id] || 0) + delta);
+      if (next === 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      const newPacks = calculateOrderTotals().totalPacks;
+
+      if (prevPacks < FREE_SHIPPING_MIN_PACKS && newPacks >= FREE_SHIPPING_MIN_PACKS) {
+        showToast("Congratulations! You unlocked FREE Shipping (Saved ₹50)!", "🎉");
+      }
+
+      renderProducts();
+      updateTotals();
+      if (activeModalProductId === id) {
+        renderModalQtyControls(id);
+      }
+    }
+
+    // Recalculate sticky bottom bar, summary card & shipping progress banner
+    function updateTotals() {
+      const { totalPacks, subtotal, shipping, grandTotal } = calculateOrderTotals();
+
+      // 1. Update Shipping Progress Banner
+      const banner = document.getElementById("shipping-banner");
+      const bannerIcon = document.getElementById("shipping-banner-icon");
+      const bannerTitle = document.getElementById("shipping-banner-title");
+      const bannerSub = document.getElementById("shipping-banner-sub");
+      const bannerPill = document.getElementById("shipping-pill");
+
+      if (totalPacks === 0) {
+        banner.className = "bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs transition-all";
+        bannerIcon.innerText = "🚚";
+        bannerTitle.className = "text-xs sm:text-sm font-extrabold text-amber-950";
+        bannerTitle.innerText = "Buy any 3 packs & get FREE Shipping! (Save ₹50)";
+        bannerSub.className = "text-[11px] text-amber-800 mt-0.5";
+        bannerSub.innerText = "Flat ₹89/pack • ₹50 shipping on 1–2 packs • Tap any label to zoom";
+        bannerPill.className = "text-[11px] font-extrabold bg-amber-200/80 text-amber-950 px-2.5 py-1 rounded-full shrink-0";
+        bannerPill.innerText = "3+ FREE";
+      } else if (totalPacks < FREE_SHIPPING_MIN_PACKS) {
+        const remaining = FREE_SHIPPING_MIN_PACKS - totalPacks;
+        banner.className = "bg-orange-50 border border-orange-300 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs transition-all";
+        bannerIcon.innerText = "⚡";
+        bannerTitle.className = "text-xs sm:text-sm font-extrabold text-orange-950";
+        bannerTitle.innerText = `Add ${remaining} more ${remaining === 1 ? "pack" : "packs"} for FREE Shipping!`;
+        bannerSub.className = "text-[11px] text-orange-800 mt-0.5";
+        bannerSub.innerText = `Currently ₹${SHIPPING_FEE} shipping applies (${totalPacks}/3 packs added)`;
+        bannerPill.className = "text-[11px] font-extrabold bg-orange-200 text-orange-950 px-2.5 py-1 rounded-full shrink-0";
+        bannerPill.innerText = `${totalPacks}/3 Packs`;
+      } else {
+        banner.className = "bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-3.5 flex items-center justify-between gap-3 shadow-xs transition-all";
+        bannerIcon.innerText = "🎉";
+        bannerTitle.className = "text-xs sm:text-sm font-extrabold text-emerald-950";
+        bannerTitle.innerText = "You unlocked FREE Shipping! (₹50 Saved)";
+        bannerSub.className = "text-[11px] text-emerald-800 mt-0.5";
+        bannerSub.innerText = `${totalPacks} packs selected • Zero delivery charges applied`;
+        bannerPill.className = "text-[11px] font-extrabold bg-emerald-600 text-white px-2.5 py-1 rounded-full shrink-0";
+        bannerPill.innerText = "FREE ₹0";
+      }
+
+      // 2. Update Bill Summary Card
+      document.getElementById("summary-pack-count").innerText = `${totalPacks} ${totalPacks === 1 ? "Pack" : "Packs"} Selected`;
+      document.getElementById("summary-items-label").innerText = `${totalPacks} × ₹89`;
+      document.getElementById("summary-subtotal").innerText = `₹${subtotal}`;
+
+      const summaryShippingEl = document.getElementById("summary-shipping");
+      const summaryShippingHint = document.getElementById("summary-shipping-hint");
+      if (totalPacks === 0) {
+        summaryShippingEl.innerText = "₹0";
+        summaryShippingEl.className = "font-bold text-stone-900";
+        summaryShippingHint.innerText = "Free on 3+ packs";
+        summaryShippingHint.className = "text-[10px] font-semibold bg-stone-100 text-stone-600 px-2 py-0.5 rounded-full";
+      } else if (shipping > 0) {
+        summaryShippingEl.innerText = `₹${shipping}`;
+        summaryShippingEl.className = "font-bold text-orange-700";
+        summaryShippingHint.innerText = `Add ${FREE_SHIPPING_MIN_PACKS - totalPacks} more for FREE`;
+        summaryShippingHint.className = "text-[10px] font-semibold bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full";
+      } else {
+        summaryShippingEl.innerText = "FREE (₹0)";
+        summaryShippingEl.className = "font-extrabold text-emerald-700";
+        summaryShippingHint.innerText = "3+ Packs Offer Applied";
+        summaryShippingHint.className = "text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full";
+      }
+      document.getElementById("summary-grand-total").innerText = `₹${grandTotal}`;
+
+      // 3. Update Sticky Bottom Checkout Bar
+      document.getElementById("total-items").innerText = `${totalPacks} ${totalPacks === 1 ? "Pack" : "Packs"}`;
+      const bottomShippingTag = document.getElementById("bottom-shipping-tag");
+      const bottomSubtotalNote = document.getElementById("bottom-subtotal-note");
+
+      if (totalPacks === 0) {
+        bottomShippingTag.innerText = "Free shipping on 3+";
+        bottomShippingTag.className = "font-semibold text-stone-500";
+        bottomSubtotalNote.classList.add("hidden");
+      } else if (shipping > 0) {
+        bottomShippingTag.innerText = `+ ₹${shipping} Shipping`;
+        bottomShippingTag.className = "font-bold text-orange-700";
+        bottomSubtotalNote.innerText = `(₹${subtotal} + ₹${shipping})`;
+        bottomSubtotalNote.classList.remove("hidden");
+      } else {
+        bottomShippingTag.innerText = "🎉 FREE Shipping";
+        bottomShippingTag.className = "font-extrabold text-emerald-700";
+        bottomSubtotalNote.innerText = "(₹50 saved)";
+        bottomSubtotalNote.classList.remove("hidden");
+      }
+
+      document.getElementById("total-price").innerText = `₹${grandTotal}`;
+    }
+
+    // Switch between Retail & Wholesale order type
+    function setOrderType(type) {
+      selectedOrderType = type;
+      const retailBtn = document.getElementById("btn-retail");
+      const wholesaleBtn = document.getElementById("btn-wholesale");
+
+      if (type.startsWith("Retail")) {
+        retailBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 border-emerald-700 bg-emerald-50 text-emerald-900 transition";
+        wholesaleBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-stone-300 bg-white text-stone-600 hover:bg-stone-50 transition";
+      } else {
+        wholesaleBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border-2 border-emerald-700 bg-emerald-50 text-emerald-900 transition";
+        retailBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border border-stone-300 bg-white text-stone-600 hover:bg-stone-50 transition";
+      }
+    }
+
+    // Open Product Detail + Full Label Zoom Modal
+    function openProductModal(id) {
+      const p = products.find((item) => item.id === id);
+      if (!p) return;
+      activeModalProductId = id;
+
+      document.getElementById("modal-title").innerText = `${p.name} (${p.weight})`;
+      document.getElementById("modal-batch").innerText = `Batch: ${p.batch} • Best Before: 12 Months from Mfg.`;
+      document.getElementById("modal-header").style.backgroundColor = p.accentColor;
+
+      const imgEl = document.getElementById("modal-img");
+      imgEl.src = encodeURI(p.image);
+      imgEl.alt = `${p.name} Full Wellness Label`;
+      imgEl.onerror = function () {
+        applyImageFallback(this, p.id);
+      };
+
+      document.getElementById("modal-price").innerText = `₹${p.price}`;
+      renderModalQtyControls(id);
+
+      // Uses chips
+      document.getElementById("modal-uses").innerHTML = p.uses
+        .map((u) => `<span class="bg-amber-100 text-amber-950 text-xs font-semibold px-2.5 py-1 rounded-full">✓ ${u}</span>`)
+        .join("");
+
+      // Benefits list
+      document.getElementById("modal-benefits").innerHTML = p.benefits
+        .map((b) => `<li class="bg-emerald-50/70 border border-emerald-100 rounded-lg px-2.5 py-1.5 font-medium text-emerald-950">🌿 ${b}</li>`)
+        .join("");
+
+      // Nutrition facts rows
+      document.getElementById("modal-nutrition").innerHTML = p.nutrition
+        .map(([label, val]) => `
+          <tr>
+            <td class="px-3 py-1.5 font-medium text-stone-700">${label}</td>
+            <td class="px-3 py-1.5 font-bold text-right text-emerald-950">${val}</td>
+          </tr>
+        `)
+        .join("");
+
+      document.getElementById("product-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderModalQtyControls(id) {
+      const qty = cart[id] || 0;
+      const container = document.getElementById("modal-qty-controls");
+      if (qty === 0) {
+        container.innerHTML = `
+          <button
+            type="button"
+            onclick="updateQty(${id}, 1)"
+            class="bg-emerald-800 hover:bg-emerald-900 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-xs cursor-pointer"
+          >
+            + Add to Order
+          </button>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="inline-flex items-center bg-white border-2 border-emerald-700 rounded-xl overflow-hidden">
+            <button type="button" onclick="updateQty(${id}, -1)" class="w-10 h-10 font-extrabold text-lg text-emerald-900 hover:bg-emerald-100 cursor-pointer">−</button>
+            <span class="w-9 text-center font-extrabold text-base text-emerald-950">${qty}</span>
+            <button type="button" onclick="updateQty(${id}, 1)" class="w-10 h-10 font-extrabold text-lg text-emerald-900 hover:bg-emerald-100 cursor-pointer">+</button>
+          </div>
+        `;
+      }
+    }
+
+    function closeProductModal() {
+      document.getElementById("product-modal").classList.add("hidden");
+      document.body.style.overflow = "";
+      activeModalProductId = null;
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "product-modal") {
+        closeProductModal();
+      }
+    }
+
+    // Build formatted order summary & open WhatsApp chat with Shubham Srivastav (+91 8960778911)
+    function sendWhatsAppOrder() {
+      const selectedLines = [];
+
+      products.forEach((p) => {
+        const q = cart[p.id] || 0;
+        if (q > 0) {
+          const lineTotal = q * p.price;
+          selectedLines.push(`• *${p.name} (${p.weight})* × ${q} = ₹${lineTotal}`);
+        }
+      });
+
+      if (selectedLines.length === 0) {
+        showToast("Please select at least 1 product pack before ordering.", "🛒");
+        return;
+      }
+
+      const { totalPacks, subtotal, shipping, grandTotal } = calculateOrderTotals();
+      const shippingText = shipping === 0 ? "FREE (₹0) 🎉" : `₹${shipping}`;
+
+      const custName = document.getElementById("cust-name").value.trim();
+      const custPhone = document.getElementById("cust-phone").value.trim();
+      const custAddr = document.getElementById("cust-addr").value.trim();
+
+      let message = `🌿 *NEW ORDER — SHRI JI VENTURES* 🌿\n`;
+      message += `----------------------------------\n`;
+      message += `*Order Type:* ${selectedOrderType}\n\n`;
+      message += `*Selected Products (@ ₹89/pack):*\n`;
+      message += selectedLines.join("\n") + "\n\n";
+      message += `*Total Packs:* ${totalPacks}\n`;
+      message += `*Items Subtotal:* ₹${subtotal}\n`;
+      message += `*Shipping Charge:* ${shippingText}\n`;
+      message += `*Final Payable Total:* *₹${grandTotal}*\n`;
+      message += `----------------------------------\n`;
+
+      if (custName || custPhone || custAddr) {
+        message += `*Customer Details:*\n`;
+        if (custName) message += `• Name/Shop: ${custName}\n`;
+        if (custPhone) message += `• Mobile: ${custPhone}\n`;
+        if (custAddr) message += `• Address: ${custAddr}\n`;
+        message += `----------------------------------\n`;
+      }
+
+      message += `Please confirm availability & delivery details.`;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    // Share Store Link on WhatsApp or Copy to Clipboard
+    function shareStoreLink() {
+      const currentUrl = window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://www.shrijiventures.com";
+
+      const shareText =
+        `🌿 *SHRI JI VENTURES — 100% Pure & Natural Powders* 🌿\n` +
+        `Banana, Beetroot, Ginger, Garlic & Red Onion Powders (100g Packs @ ₹89 each)\n` +
+        `🚚 *Buy any 3 packs & get FREE Shipping!*\n` +
+        `✔ No Added Sugar | ✔ No Preservatives | ✔ FSSAI Certified\n\n` +
+        `Tap link to view labels & order directly on WhatsApp:\n${currentUrl}\n\n` +
+        `📞 Shubham Srivastav: +91 8960778911`;
+
+      // Copy fallback using execCommand
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = shareText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast("Store message & link copied! Opening WhatsApp...", "✅");
+      } catch (err) {
+        showToast("Opening WhatsApp to share store link...", "📲");
+      }
+
+      const waShareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      window.open(waShareUrl, "_blank");
+    }
+
+    // Initialize store on page load
+    renderProducts();
+    updateTotals();
+  </script>
+</body>
+</html>
