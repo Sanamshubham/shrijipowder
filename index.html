@@ -104,7 +104,7 @@
             Buy any 3 packs & get FREE Shipping! (Save ₹50)
           </p>
           <p id="shipping-banner-sub" class="text-[11px] text-amber-800 mt-0.5">
-            Flat ₹89/pack • ₹50 shipping on 1–2 packs • Tap any label to zoom
+            ₹99 packs • Onion ₹89 • ₹50 shipping on 1–2 packs • Tap any label to zoom
           </p>
         </div>
       </div>
@@ -120,7 +120,7 @@
           <span>Pure Dehydrated Powders (100g)</span>
         </h2>
         <span class="text-xs font-bold text-emerald-900 bg-emerald-100 px-2.5 py-1 rounded-full">
-          All @ ₹89
+          Mixed Prices
         </span>
       </div>
 
@@ -137,7 +137,7 @@
       </div>
       <div class="space-y-1.5 text-xs sm:text-sm">
         <div class="flex justify-between text-stone-600">
-          <span>Items Subtotal (<span id="summary-items-label">0 × ₹89</span>)</span>
+          <span>Items Subtotal (<span id="summary-items-label">0 Packs</span>)</span>
           <span id="summary-subtotal" class="font-bold text-stone-900">₹0</span>
         </div>
         <div class="flex justify-between items-center text-stone-600">
@@ -305,7 +305,7 @@
         <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
           <div>
             <span class="text-xs text-stone-600 block">Special Offer Price (Incl. taxes)</span>
-            <span id="modal-price" class="text-xl font-extrabold text-emerald-900">₹89</span>
+            <span id="modal-price" class="text-xl font-extrabold text-emerald-900">₹99</span>
           </div>
           <div id="modal-qty-controls"></div>
         </div>
@@ -351,7 +351,7 @@
     const FREE_SHIPPING_MIN_PACKS = 3;
 
     // SVG data-URI fallback generator so product labels always look crisp even offline
-    function buildLabelFallbackSvg(title, accentHex, badgeText) {
+    function buildLabelFallbackSvg(title, accentHex, badgeText, price) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="360" viewBox="0 0 260 360">
         <rect width="260" height="360" rx="18" fill="#fdfcf7" stroke="${accentHex}" stroke-width="6"/>
         <rect x="0" y="0" width="260" height="68" rx="12" fill="#14532d"/>
@@ -362,24 +362,25 @@
         <text x="130" y="222" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#14532d" text-anchor="middle">${title}</text>
         <text x="130" y="244" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="${accentHex}" text-anchor="middle">100% PURE &amp; NATURAL • 100g</text>
         <rect x="45" y="268" width="170" height="38" rx="10" fill="${accentHex}"/>
-        <text x="130" y="293" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">ONLY ₹89/-</text>
+        <text x="130" y="293" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">ONLY ₹${price}/-</text>
         <text x="130" y="334" font-family="Arial,sans-serif" font-size="9" fill="#475569" text-anchor="middle">FSSAI: 22726848000179 • Azamgarh</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    // Exact product catalog with all 5 uploaded labels and uniform ₹89 pricing
+    // Exact product catalog with MRP and selling prices
     const products = [
       {
         id: 1,
         name: "Banana Powder",
         weight: "100g",
-        price: 89,
+        mrp: 149,
+        price: 99,
         batch: "SJ/BP/001",
         accentColor: "#b45309",
         badgeBg: "bg-amber-100 text-amber-900",
         emoji: "🍌",
-        image: "Natural Banana Powder Wellness Label.png",
+        image: "images/banana-powder.png.png",
         tagline: "Pure. Natural. Full of Goodness.",
         uses: ["Smoothies", "Baking", "Beverages", "Cereals"],
         benefits: [
@@ -404,12 +405,13 @@
         id: 2,
         name: "Beetroot Powder",
         weight: "100g",
-        price: 89,
+        mrp: 149,
+        price: 99,
         batch: "SJ/RB/001",
         accentColor: "#9d174d",
         badgeBg: "bg-pink-100 text-pink-900",
         emoji: "🟣",
-        image: "Beetroot Powder Natural Wellness Label.png",
+        image: "images/beetroot-powder.png.png",
         tagline: "Natural Food Colour & Wellness Superfood",
         uses: ["Drinks & Smoothies", "Baking", "Cooking", "Soups & Sauces"],
         benefits: [
@@ -434,12 +436,13 @@
         id: 3,
         name: "Ginger Powder",
         weight: "100g",
-        price: 89,
+        mrp: 149,
+        price: 99,
         batch: "SJ/GI/001",
         accentColor: "#a16207",
         badgeBg: "bg-yellow-100 text-yellow-900",
         emoji: "🫚",
-        image: "Natural Ginger Powder Wellness Label.png",
+        image: "images/ginger-powder.png.png",
         tagline: "Aromatic, Warming & High-Potency Spice",
         uses: ["Soups", "Tea & Beverages", "Salad Dressings", "Cooking"],
         benefits: [
@@ -464,12 +467,13 @@
         id: 4,
         name: "Garlic Powder",
         weight: "100g",
-        price: 89,
+        mrp: 149,
+        price: 99,
         batch: "SJ/GP/001",
         accentColor: "#92400e",
         badgeBg: "bg-orange-100 text-orange-900",
         emoji: "🧄",
-        image: "Nature’s Garlic Powder Wellness Label.png",
+        image: "images/garlic-powder.png.png",
         tagline: "Perfect for Vegetables & Meats",
         uses: ["Soups", "Curries", "Salad Dressings", "Snacks", "Meat Marinades"],
         benefits: [
@@ -494,12 +498,13 @@
         id: 5,
         name: "Red Onion Powder",
         weight: "100g",
+        mrp: 99,
         price: 89,
         batch: "SJ/RO/001",
         accentColor: "#86198f",
         badgeBg: "bg-purple-100 text-purple-900",
         emoji: "🧅",
-        image: "Red Onion Powder Wellness Label.png",
+        image: "images/red-onion-powder.png.png",
         tagline: "Perfect for Vegetables & Meats",
         uses: ["Soups", "Curries", "Salad Dressings", "Snacks", "Meat Marinades"],
         benefits: [
@@ -544,7 +549,7 @@
       const p = products.find((item) => item.id === productId);
       if (!p) return;
       imgEl.onerror = null;
-      imgEl.src = buildLabelFallbackSvg(p.name.toUpperCase(), p.accentColor, p.emoji);
+      imgEl.src = buildLabelFallbackSvg(p.name.toUpperCase(), p.accentColor, p.emoji, p.price);
     }
 
     // Render all 5 product cards
@@ -602,9 +607,12 @@
 
               <!-- Price & Quantity Controls -->
               <div class="mt-2.5 flex items-center justify-between gap-2">
-                <div>
-                  <span class="text-xs text-stone-400 font-medium">Price</span>
-                  <span class="text-lg font-extrabold text-emerald-900 ml-0.5">₹${p.price}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs text-stone-400 line-through">₹${p.mrp}</span>
+                  <span class="text-lg font-extrabold text-emerald-900">₹${p.price}</span>
+                  <span class="text-[10px] font-extrabold text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded-full">
+                    ${getDiscountPercent(p)}% OFF
+                  </span>
                 </div>
 
                 ${qty === 0 ? `
@@ -637,6 +645,10 @@
           </article>
         `;
       }).join("");
+    }
+
+    function getDiscountPercent(p) {
+      return Math.round(((p.mrp - p.price) / p.mrp) * 100);
     }
 
     // Calculate pricing & shipping (₹50 for 1–2 packs, FREE for 3+ packs)
@@ -698,7 +710,7 @@
         bannerTitle.className = "text-xs sm:text-sm font-extrabold text-amber-950";
         bannerTitle.innerText = "Buy any 3 packs & get FREE Shipping! (Save ₹50)";
         bannerSub.className = "text-[11px] text-amber-800 mt-0.5";
-        bannerSub.innerText = "Flat ₹89/pack • ₹50 shipping on 1–2 packs • Tap any label to zoom";
+        bannerSub.innerText = "₹99 packs • Onion ₹89 • ₹50 shipping on 1–2 packs";
         bannerPill.className = "text-[11px] font-extrabold bg-amber-200/80 text-amber-950 px-2.5 py-1 rounded-full shrink-0";
         bannerPill.innerText = "3+ FREE";
       } else if (totalPacks < FREE_SHIPPING_MIN_PACKS) {
@@ -724,7 +736,7 @@
 
       // 2. Update Bill Summary Card
       document.getElementById("summary-pack-count").innerText = `${totalPacks} ${totalPacks === 1 ? "Pack" : "Packs"} Selected`;
-      document.getElementById("summary-items-label").innerText = `${totalPacks} × ₹89`;
+      document.getElementById("summary-items-label").innerText = `${totalPacks} Packs`;
       document.getElementById("summary-subtotal").innerText = `₹${subtotal}`;
 
       const summaryShippingEl = document.getElementById("summary-shipping");
@@ -803,7 +815,8 @@
         applyImageFallback(this, p.id);
       };
 
-      document.getElementById("modal-price").innerText = `₹${p.price}`;
+      document.getElementById("modal-price").innerHTML =
+        `<span class="text-sm text-stone-400 line-through mr-1">₹${p.mrp}</span>₹${p.price} <span class="text-xs text-rose-700 bg-rose-100 px-1.5 py-0.5 rounded-full">${getDiscountPercent(p)}% OFF</span>`;
       renderModalQtyControls(id);
 
       // Uses chips
@@ -893,7 +906,7 @@
       let message = `🌿 *NEW ORDER — SHRI JI VENTURES* 🌿\n`;
       message += `----------------------------------\n`;
       message += `*Order Type:* ${selectedOrderType}\n\n`;
-      message += `*Selected Products (@ ₹89/pack):*\n`;
+      message += `*Selected Products:*\n`;
       message += selectedLines.join("\n") + "\n\n";
       message += `*Total Packs:* ${totalPacks}\n`;
       message += `*Items Subtotal:* ₹${subtotal}\n`;
@@ -923,7 +936,7 @@
 
       const shareText =
         `🌿 *SHRI JI VENTURES — 100% Pure & Natural Powders* 🌿\n` +
-        `Banana, Beetroot, Ginger, Garlic & Red Onion Powders (100g Packs @ ₹89 each)\n` +
+        `Banana, Beetroot, Ginger, Garlic @ ₹99 each | Red Onion @ ₹89 (100g Packs)\n` +
         `🚚 *Buy any 3 packs & get FREE Shipping!*\n` +
         `✔ No Added Sugar | ✔ No Preservatives | ✔ FSSAI Certified\n\n` +
         `Tap link to view labels & order directly on WhatsApp:\n${currentUrl}\n\n` +
